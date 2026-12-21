@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>À l'affiche - Big Screen</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <nav class="conteneur barre-nav">
+      <a href="index.html" class="logo">Big<span>Screen</span></a>
+      <button type="button" id="btn-burger" class="btn-burger">Menu</button>
+      <ul id="menu-liens" class="menu-liens">
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="films.html" class="actif">Films</a></li>
+        <li><a href="horaires.html">Horaires</a></li>
+        <li><a href="evenements.html">Événements</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="entete-page">
+      <div class="conteneur">
+        <h1>À l'affiche</h1>
+        <p>Filtrez les films par genre ou recherchez un titre.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="conteneur">
+        <!-- Barre de recherche (C5) et filtres par genre (C4) -->
+        <div class="barre-filtres">
+          <input
+            type="text"
+            id="recherche-film"
+            class="champ-recherche"
+            placeholder="Rechercher un film..."
+          >
+          <div id="liste-genres" class="liste-genres"></div>
+        </div>
+
+        <p id="compteur-films" class="compteur"></p>
+
+        <!-- Grille remplie en JavaScript -->
+        <div id="grille-films" class="grille-films"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="conteneur">
+      <div class="pied-colonnes">
+        <div>
+          <h3>Big Screen</h3>
+          <p>Le grand écran comme vous l'aimez.</p>
+        </div>
+        <div>
+          <h3>Navigation</h3>
+          <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="films.html">Films</a></li>
+            <li><a href="horaires.html">Horaires</a></li>
+            <li><a href="reservation.html">Réservation</a></li>
+            <li><a href="evenements.html">Événements</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Informations</h3>
+          <ul>
+            <li>Salle 1 (Standard)</li>
+            <li>Salle 2 (3D)</li>
+            <li>Salle IMAX</li>
+            <li>Tarifs dès 35 DH</li>
+          </ul>
+        </div>
+      </div>
+      <p class="copyright">© 2026 Big Screen</p>
+    </div>
+  </footer>
+
+  <div id="modale-ba" class="modale" hidden>
+    <div class="modale-contenu">
+      <div class="modale-haut">
+        <h2 id="titre-ba">Bande-annonce</h2>
+        <button type="button" id="btn-fermer-ba" class="btn-fermer">Fermer</button>
+      </div>
+      <div class="modale-video">
+        <iframe id="iframe-ba" src="" title="Bande-annonce" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/donnees.js"></script>
+  <script src="js/commun.js"></script>
+  <script src="js/films.js"></script>
+</body>
+</html>

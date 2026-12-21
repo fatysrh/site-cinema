@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accueil - Big Screen</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Menu principal -->
+  <header>
+    <nav class="conteneur barre-nav">
+      <a href="index.html" class="logo">Big<span>Screen</span></a>
+      <button type="button" id="btn-burger" class="btn-burger">Menu</button>
+      <ul id="menu-liens" class="menu-liens">
+        <li><a href="index.html" class="actif">Accueil</a></li>
+        <li><a href="films.html">Films</a></li>
+        <li><a href="horaires.html">Horaires</a></li>
+        <li><a href="evenements.html">Événements</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Banniere du film phare -->
+    <section class="hero">
+      <div class="conteneur">
+        <div class="hero-texte">
+          <span class="hero-tag">Film phare de la semaine</span>
+          <h1>Dune : Deuxième Partie</h1>
+          <p class="hero-infos">Science-Fiction · 2h46 · -12 · Denis Villeneuve</p>
+          <p>
+            Paul Atreides s'unit à Chani et aux Fremen pour préparer la revanche contre ceux qui
+            ont détruit sa famille, face à un choix décisif pour le destin de l'univers.
+          </p>
+          <div class="hero-boutons">
+            <button
+              type="button"
+              class="btn btn-rouge"
+              data-video="https://www.youtube.com/embed/Way9Dexny3w"
+              data-titre="Dune : Deuxième Partie"
+            >
+              Voir la bande-annonce
+            </button>
+            <a href="film.html?id=dune-2" class="btn btn-contour">Voir la fiche</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Grille des films a l'affiche -->
+    <section class="section">
+      <div class="conteneur">
+        <div class="titre-section">
+          <h2>À l'affiche</h2>
+          <a href="films.html" class="btn btn-contour btn-petit">Voir tous les films</a>
+        </div>
+
+        <div class="grille-films">
+          <a class="carte-film" href="film.html?id=dune-2">
+            <div class="affiche-boite">
+              <img src="images/dune-2.jpg" alt="Affiche de Dune : Deuxième Partie">
+              <div class="affiche-overlay">
+                <span class="badge">Science-Fiction · 2h46</span>
+                <p>Paul Atreides s'unit aux Fremen pour venger sa famille.</p>
+              </div>
+            </div>
+            <div class="carte-infos">
+              <h3>Dune : Deuxième Partie</h3>
+              <p class="carte-meta">Science-Fiction · 2h46</p>
+              <span class="badge">-12</span>
+            </div>
+          </a>
+
+          <a class="carte-film" href="film.html?id=interstellar">
+            <div class="affiche-boite">
+              <img src="images/interstellar.jpg" alt="Affiche d'Interstellar">
+              <div class="affiche-overlay">
+                <span class="badge">Science-Fiction · 2h49</span>
+                <p>Une équipe traverse un trou de ver pour sauver l'humanité.</p>
+              </div>
+            </div>
+            <div class="carte-infos">
+              <h3>Interstellar</h3>
+              <p class="carte-meta">Science-Fiction · 2h49</p>
+              <span class="badge">Tout public</span>
+            </div>
+          </a>
+
+          <a class="carte-film" href="film.html?id=oppenheimer">
+            <div class="affiche-boite">
+              <img src="images/oppenheimer.jpg" alt="Affiche d'Oppenheimer">
+              <div class="affiche-overlay">
+                <span class="badge">Drame · 3h00</span>
+                <p>Le parcours du physicien J. Robert Oppenheimer durant le projet Manhattan.</p>
+              </div>
+            </div>
+            <div class="carte-infos">
+              <h3>Oppenheimer</h3>
+              <p class="carte-meta">Drame · 3h00</p>
+              <span class="badge">-12</span>
+            </div>
+          </a>
+
+          <a class="carte-film" href="film.html?id=parasite">
+            <div class="affiche-boite">
+              <img src="images/parasite.jpg" alt="Affiche de Parasite">
+              <div class="affiche-overlay">
+                <span class="badge">Thriller · 2h12</span>
+                <p>Une famille modeste s'installe peu à peu au service d'une riche maison.</p>
+              </div>
+            </div>
+            <div class="carte-infos">
+              <h3>Parasite</h3>
+              <p class="carte-meta">Thriller · 2h12</p>
+              <span class="badge">-12</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Boutons rapides -->
+    <section class="section">
+      <div class="conteneur">
+        <div class="grille-rapide">
+          <a class="carte-rapide" href="horaires.html">
+            <h3>Horaires</h3>
+            <p>Toutes les séances de la semaine par jour et par salle.</p>
+          </a>
+          <a class="carte-rapide" href="films.html">
+            <h3>Nouveautés</h3>
+            <p>Découvrez les 8 films à l'affiche et filtrez par genre.</p>
+          </a>
+          <a class="carte-rapide" href="reservation.html">
+            <h3>Réserver</h3>
+            <p>Choisissez vos places sur le plan de la salle en quelques clics.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Films a venir -->
+    <section class="section">
+      <div class="conteneur">
+        <div class="titre-section">
+          <h2>Prochainement</h2>
+        </div>
+
+        <div class="grille-films">
+          <article class="carte-film">
+            <div class="affiche-boite">
+              <img src="images/spider-man-beyond.jpg" alt="Affiche de Spider-Man : Beyond the Spider-Verse">
+              <div class="affiche-overlay">
+                <span class="badge">Animation · 2027</span>
+                <p>La suite et fin des aventures de Miles Morales dans le multivers.</p>
+              </div>
+            </div>
+            <div class="carte-infos">
+              <h3>Spider-Man : Beyond the Spider-Verse</h3>
+              <p class="carte-meta">Sortie : 16 juin 2027</p>
+            </div>
+          </article>
+
+          <article class="carte-film">
+            <div class="affiche-boite">
+              <img src="images/hunt-for-gollum.svg" alt="Affiche de The Hunt for Gollum">
+              <div class="affiche-overlay">
+                <span class="badge">Action · 2027</span>
+                <p>Nouveau chapitre en Terre du Milieu consacré à la traque de Gollum.</p>
+              </div>
+            </div>
+            <div class="carte-infos">
+              <h3>The Hunt for Gollum</h3>
+              <p class="carte-meta">Sortie : 15 décembre 2027</p>
+            </div>
+          </article>
+
+          <article class="carte-film">
+            <div class="affiche-boite">
+              <img src="images/avengers-secret-wars.jpg" alt="Logo d'Avengers : Secret Wars">
+              <div class="affiche-overlay">
+                <span class="badge">Science-Fiction · 2027</span>
+                <p>Final de la saga du multivers réunissant les héros Marvel.</p>
+              </div>
+            </div>
+            <div class="carte-infos">
+              <h3>Avengers : Secret Wars</h3>
+              <p class="carte-meta">Sortie : 17 décembre 2027</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pied de page -->
+  <footer>
+    <div class="conteneur">
+      <div class="pied-colonnes">
+        <div>
+          <h3>Big Screen</h3>
+          <p>Le grand écran comme vous l'aimez.</p>
+        </div>
+        <div>
+          <h3>Navigation</h3>
+          <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="films.html">Films</a></li>
+            <li><a href="horaires.html">Horaires</a></li>
+            <li><a href="reservation.html">Réservation</a></li>
+            <li><a href="evenements.html">Événements</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Informations</h3>
+          <ul>
+            <li>Salle 1 (Standard)</li>
+            <li>Salle 2 (3D)</li>
+            <li>Salle IMAX</li>
+            <li>Tarifs dès 35 DH</li>
+          </ul>
+        </div>
+      </div>
+      <p class="copyright">© 2026 Big Screen</p>
+    </div>
+  </footer>
+
+  <!-- Modale de bande-annonce (C9) -->
+  <div id="modale-ba" class="modale" hidden>
+    <div class="modale-contenu">
+      <div class="modale-haut">
+        <h2 id="titre-ba">Bande-annonce</h2>
+        <button type="button" id="btn-fermer-ba" class="btn-fermer">Fermer</button>
+      </div>
+      <div class="modale-video">
+        <iframe id="iframe-ba" src="" title="Bande-annonce" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/donnees.js"></script>
+  <script src="js/commun.js"></script>
+</body>
+</html>

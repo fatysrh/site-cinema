@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aperçu bande-annonce — Big Screen</title>
+  <style>
+    /* Page autonome chargee dans l'iframe de la modale (100 % hors ligne) */
+    :root {
+      --noir: #0B0B0F;
+      --rouge: #C1121F;
+      --dore: #E9C46A;
+      --ardoise: #2B2D42;
+      --ivoire: #F4F1EA;
+      --muted: #C2C0C8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--noir);
+      background-image:
+        radial-gradient(circle at 80% 20%, rgba(193, 18, 31, 0.28), transparent 48%),
+        radial-gradient(circle at 15% 85%, rgba(233, 196, 106, 0.14), transparent 52%);
+      color: var(--ivoire);
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 1.5rem;
+    }
+
+    .haut {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .badge-local {
+      display: inline-block;
+      padding: 0.35rem 0.7rem;
+      border: 1px solid rgba(233, 196, 106, 0.45);
+      border-radius: 6px;
+      background: rgba(43, 45, 66, 0.65);
+      color: var(--dore);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .marque {
+      font-family: "Bebas Neue", Impact, "Arial Narrow", sans-serif;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .centre {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 1.5rem;
+      align-items: center;
+      margin: auto 0;
+      padding: 1rem 0;
+    }
+
+    .mini-affiche {
+      width: 120px;
+      aspect-ratio: 2 / 3;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid rgba(233, 196, 106, 0.35);
+      background: var(--ardoise);
+    }
+
+    .titre-film {
+      font-family: "Bebas Neue", Impact, "Arial Narrow", sans-serif;
+      font-size: clamp(1.85rem, 4.5vw, 3rem);
+      line-height: 1.05;
+      letter-spacing: 0.04em;
+      color: var(--ivoire);
+      margin-bottom: 0.5rem;
+    }
+
+    .meta {
+      color: var(--dore);
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+
+    .synopsis {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.55;
+      max-width: 58ch;
+    }
+
+    .lecteur-barre {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(244, 241, 234, 0.14);
+    }
+
+    .controles {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .btn-lecture {
+      appearance: none;
+      border: none;
+      border-radius: 6px;
+      background-color: var(--rouge);
+      color: var(--ivoire);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 0.5rem 1rem;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-lecture:hover {
+      background-color: #a30f1a;
+    }
+
+    .btn-lecture:active {
+      transform: scale(0.98);
+    }
+
+    .btn-lecture:focus-visible {
+      outline: 2px solid var(--dore);
+      outline-offset: 2px;
+    }
+
+    .piste {
+      flex: 1;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(244, 241, 234, 0.18);
+      overflow: hidden;
+    }
+
+    .progression {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--rouge), var(--dore));
+      animation: lecture-apercu 20s linear infinite;
+    }
+
+    .progression.en-pause {
+      animation-play-state: paused;
+    }
+
+    @keyframes lecture-apercu {
+      from { width: 0%; }
+      to { width: 100%; }
+    }
+
+    .temps {
+      font-variant-numeric: tabular-nums;
+      color: var(--muted);
+      font-size: 0.82rem;
+      min-width: 3.5rem;
+      text-align: right;
+    }
+
+    @media (max-width: 560px) {
+      .centre {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      .mini-affiche {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="haut">
+    <span class="badge-local">Aperçu local — remplaçable par un lien YouTube embed</span>
+    <span class="marque">BIG SCREEN</span>
+  </div>
+
+  <main class="centre">
+    <img id="apercu-affiche" class="mini-affiche" src="" alt="">
+    <div>
+      <h1 id="apercu-titre" class="titre-film">Sélection Big Screen</h1>
+      <p id="apercu-meta" class="meta">Aperçu promotionnel</p>
+      <p id="apercu-synopsis" class="synopsis">
+        Sélectionnez un film à l'affiche pour découvrir sa présentation.
+      </p>
+    </div>
+  </main>
+
+  <footer class="lecteur-barre">
+    <div class="controles">
+      <button id="btn-toggle-lecture" class="btn-lecture" type="button" aria-pressed="false">
+        Pause
+      </button>
+      <div class="piste" aria-hidden="true">
+        <div id="barre-progression" class="progression"></div>
+      </div>
+      <span id="etat-lecture" class="temps">En cours</span>
+    </div>
+  </footer>
+
+  <script src="js/donnees.js"></script>
+  <script>
+    /* Charge les informations du film passe dans ?film=<id> */
+    (function () {
+      const parametres = new URLSearchParams(window.location.search);
+      const idFilm = parametres.get("film");
+      const film = (typeof CINEMA_DATA !== "undefined" && CINEMA_DATA.films)
+        ? CINEMA_DATA.films.find(function (f) { return f.id === idFilm; })
+        : null;
+
+      const elAffiche = document.getElementById("apercu-affiche");
+      const elTitre = document.getElementById("apercu-titre");
+      const elMeta = document.getElementById("apercu-meta");
+      const elSynopsis = document.getElementById("apercu-synopsis");
+
+      if (film) {
+        document.title = "Aperçu — " + film.titre;
+        elAffiche.src = film.affiche;
+        elAffiche.alt = "Affiche de " + film.titre;
+        elTitre.textContent = film.titre;
+        elMeta.textContent = film.genre + " • " + film.duree + " • Réalisé par " + film.realisateur;
+        elSynopsis.textContent = film.synopsis;
+      } else {
+        elAffiche.style.display = "none";
+      }
+
+      /* Gere le bouton Lecture / Pause sur l'animation CSS de progression */
+      const bouton = document.getElementById("btn-toggle-lecture");
+      const barre = document.getElementById("barre-progression");
+      const etat = document.getElementById("etat-lecture");
+
+      bouton.addEventListener("click", function () {
+        const estEnPause = barre.classList.toggle("en-pause");
+        bouton.textContent = estEnPause ? "Lecture" : "Pause";
+        bouton.setAttribute("aria-pressed", String(estEnPause));
+        etat.textContent = estEnPause ? "Pause" : "En cours";
+      });
+    })();
+  </script>
+</body>
+</html>
